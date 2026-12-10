@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Seru Mengenal Pancaindra — E-Modul IPAS Kelas 3 SD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { darkMode: ['class', '[data-theme="dark"]'], theme: { extend: { fontFamily: { sans: ['Nunito','ui-rounded','"Trebuchet MS"','"Segoe UI"','system-ui','sans-serif'] } } } }
+</script>
+<style>
+:root{--bg:#f0f5fc;--card:#fff;--ink:#16213a;--mute:#525e7a;--line:#d4deee;--ok:#dff7e8;--ok-ink:#0f5132;--warn:#fff1d6;--warn-ink:#7c4a03;--accent:#16213a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="dark"]{--bg:#0e1525;--card:#17223b;--ink:#f0f4fc;--mute:#a3b1cc;--line:#2b3959;--ok:#133829;--ok-ink:#86efac;--warn:#3d2e10;--warn-ink:#fde047;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',ui-rounded,"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:17.5px;line-height:1.6;transition:background-color .25s,color .25s;padding-bottom:24px}
+.card-surface{background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.sense-btn{min-height:48px;border-radius:14px;font-weight:800;transition:transform .15s,background-color .2s}
+.sense-btn:active{transform:scale(.97)}
+.step-checkbox{appearance:none;-webkit-appearance:none;width:28px;height:28px;min-width:28px;border-radius:9px;border:2.5px solid var(--line);background:var(--bg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .2s}
+.step-checkbox:checked{background:var(--accent);border-color:var(--accent);transform:scale(1.08)}
+.step-checkbox:checked::after{content:"✓";color:#fff;font-size:18px;font-weight:900}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1);opacity:1}}
+.animate-pop{animation:popIn .35s cubic-bezier(.34,1.56,.64,1) forwards}
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1.5px solid var(--line);text-align:left}
+.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+@media print{body{background:#fff!important;color:#111827!important;font-size:12pt!important}.no-print{display:none!important}.print-only-area{box-shadow:none!important;border:3px double #1e3a8a!important;border-radius:16px!important;padding:20px!important;background:#fff!important;color:#111827!important;width:100%!important;max-width:100%!important}.print-page-break{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<div id="toast-box" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden no-print">
+  <div id="toast-msg" class="px-5 py-3 rounded-2xl font-extrabold text-white bg-slate-900 shadow-xl border border-slate-700 text-base text-center"></div>
+</div>
+
+<div id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 no-print">
+  <div class="card-surface max-w-md w-full p-6 animate-pop">
+    <div class="text-4xl mb-2">🔄</div>
+    <h3 id="modal-title" class="text-xl font-extrabold mb-2">Mulai Ulang / Ganti Siswa?</h3>
+    <p class="text-base mb-5" style="color:var(--mute)">Semua lencana, jawaban kuis, nilai tantangan, dan catatan refleksi akan dihapus dari perangkat ini dan dari server, agar siswa baru bisa memulai dari awal.</p>
+    <div class="flex flex-wrap gap-3 justify-end">
+      <button type="button" data-action="close-reset" class="sense-btn px-4 py-2 border-2" style="border-color:var(--line);color:var(--ink)">Batal</button>
+      <button type="button" data-action="confirm-reset" class="sense-btn px-5 py-2 bg-rose-600 text-white hover:bg-rose-700">Ya, Hapus &amp; Mulai Baru</button>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-3xl mx-auto px-4 pt-4 sm:pt-6">
+  <header class="flex flex-wrap items-start justify-between gap-3 mb-4 no-print">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase mb-1.5" style="background:var(--line);color:var(--ink)"><span>🎒 IPAS Kelas 3 SD</span><span>•</span><span>Versi 2.0</span></div>
+      <h1 class="text-2xl sm:text-3xl font-black leading-tight tracking-tight">Petualangan Seru Mengenal Pancaindra</h1>
+    </div>
+    <button type="button" data-action="toggle-theme" class="sense-btn px-3.5 py-2 border-2 flex items-center gap-2 text-sm" style="background:var(--card);border-color:var(--line);color:var(--ink)" aria-label="Ganti mode terang atau gelap"><span id="theme-icon">🌙</span><span id="theme-label" class="hidden sm:inline">Mode Gelap</span></button>
+  </header>
+
+  <section aria-label="Status Penjelajah" class="card-surface p-4 mb-4 no-print">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+      <div class="flex items-center gap-3">
+        <div id="header-avatar" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style="background:var(--bg);border:2px solid var(--line)">🦊</div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--mute)">Penjelajah Aktif</div>
+          <div id="header-name" class="text-lg font-extrabold leading-tight">Penjelajah Cilik</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="text-right">
+          <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--mute)">Lencana Indra</div>
+          <div id="badge-counter" class="text-lg font-black text-amber-500">0 / 5 ★</div>
+        </div>
+        <button type="button" data-action="go" data-val="laporan" class="sense-btn px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm flex items-center gap-1.5 shadow-sm"><span>📜</span><span>Laporan</span></button>
+      </div>
+    </div>
+    <div class="w-full h-4 rounded-full overflow-hidden p-0.5" style="background:var(--bg);border:1.5px solid var(--line)">
+      <div id="progress-fill" class="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-blue-500 via-purple-500 to-amber-500" style="width:0%"></div>
+    </div>
+    <div class="flex flex-wrap justify-between items-center gap-2 mt-2">
+      <div id="star-row" class="flex gap-3 text-xs font-bold" style="color:var(--mute)"></div>
+      <div id="sync-status" class="text-xs font-extrabold" style="color:var(--mute)">💾 Tersimpan di perangkat</div>
+    </div>
+  </section>
+
+  <nav id="tabs" aria-label="Pilih misi dan menu" class="grid grid-cols-4 sm:grid-cols-7 gap-2 mb-5 no-print"></nav>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<script>
+(function(){
+"use strict";
+const STORAGE_KEY="pancaindra_sd3_v1";
+const AVATARS=[{id:"kancil",icon:"🦊",label:"Kancil"},{id:"hantu",icon:"🦉",label:"Burung Hantu"},{id:"kucing",icon:"🐱",label:"Kucing Peneliti"},{id:"astronot",icon:"🚀",label:"Astronot Cilik"}];
+
+const SENSES=[
+{id:"mata",n:"Mata",ic:"👁️",a:"#1f5fd6",t:"Mata, si pemburu warna",c:"Pagi ini kamu jadi pemburu warna. Matamu menangkap cahaya yang memantul dari benda, lalu otakmu mengubahnya menjadi gambar.",
+m:["Cari tiga benda di sekitarmu yang warna dan bentuknya berbeda.","Sebutkan warna dan bentuk tiap benda. Benda mana yang paling mudah terlihat dari jauh?","Tutup matamu sebentar. Apa yang jadi tidak bisa kamu lakukan?"],
+h:["Mulai dari benda yang paling dekat dengan tempat dudukmu.","Bandingkan: benda mana yang warnanya paling terang?","Contoh: buku berwarna merah berbentuk persegi panjang, gelas bening berbentuk tabung."],
+q:"Setelah hujan, kamu melihat pelangi. Bagian tubuh mana yang kamu pakai?",o:["Telinga","Mata","Lidah"],k:1,e:"Mata menangkap cahaya dari pelangi. Karena itu mata disebut indra penglihatan.",
+r:["Benda apa yang paling menarik perhatianmu? Mengapa?","Apa yang terjadi saat kamu menutup mata?"],
+chips:[["Buku warna merah karena cerah","Tanaman hijau di dekat jendela","Botol minum biru berbentuk tabung"],["Jadi gelap & sulit jalan","Tidak bisa melihat warna benda","Harus meraba agar tidak menabrak"]],
+s:"Jangan menatap matahari secara langsung.",
+svg:`<svg viewBox="0 0 80 56" class="w-16 h-12 shrink-0" aria-hidden="true"><path d="M6 28 Q40 2 74 28 Q40 54 6 28 Z" fill="#fff" stroke="#dbeafe" stroke-width="3"/><circle cx="40" cy="28" r="13" fill="#2563eb"/><circle cx="40" cy="28" r="6" fill="#0f172a"/><circle cx="44" cy="23" r="3" fill="#fff"/></svg>`},
+{id:"telinga",n:"Telinga",ic:"👂",a:"#7a3fc7",t:"Telinga, si penangkap bunyi",c:"Bunyi ada di mana-mana. Telingamu menangkap getaran di udara, lalu otakmu mengenalinya sebagai suara.",
+m:["Duduk diam selama satu menit dan pejamkan matamu.","Hitung ada berapa jenis bunyi yang kamu dengar.","Tebak dari arah mana tiap bunyi itu datang."],
+h:["Tahan dulu bicara. Dengarkan bunyi yang paling jauh.","Bunyi bisa datang dari kipas, kendaraan, burung, atau langkah kaki.","Contoh: 1 kipas angin, 2 motor lewat, 3 orang berbicara."],
+q:"Saat ada yang memanggil namamu, kamu tahu karena memakai…",o:["Hidung","Kulit","Telinga"],k:2,e:"Telinga menangkap bunyi, jadi disebut indra pendengaran.",
+r:["Bunyi apa yang baru kamu sadari hari ini?","Bunyi mana yang membuatmu senang, dan mana yang tidak nyaman?"],
+chips:[["Suara detak jam dinding","Angin & daun bergesekan","Suara kipas angin berputar"],["Senang: kicau burung & musik","Tidak nyaman: klakson keras","Tidak nyaman: teriakan kencang"]],
+s:"Jangan memasukkan benda apa pun ke dalam telinga, dan jauhi suara yang terlalu keras.",
+svg:`<svg viewBox="0 0 72 64" class="w-14 h-12 shrink-0" aria-hidden="true"><path d="M26 12 C44 6, 56 20, 50 36 C46 48, 36 56, 26 52 C20 50, 20 42, 26 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32 22 C40 20, 44 28, 38 35" fill="none" stroke="#e9d5ff" stroke-width="3.5" stroke-linecap="round"/><path d="M12 22 Q6 32 12 42" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/></svg>`},
+{id:"hidung",n:"Hidung",ic:"👃",a:"#17794c",t:"Hidung, si pengendus aroma",c:"Hidungmu bisa mengenali bau tanpa kamu menyentuh bendanya.",
+m:["Minta temanmu menyiapkan dua atau tiga bahan dapur yang harum, misalnya jeruk, jahe, atau daun pandan.","Tutup matamu, lalu cium pelan-pelan satu per satu.","Tebak namanya dan ceritakan baunya."],
+h:["Hirup dengan napas pendek, jangan terlalu dalam.","Jeruk baunya segar dan menyengat. Daun pandan baunya harum manis.","Contoh: baunya segar dan asam, kemungkinan jeruk."],
+q:"Kamu mencium bau roti panggang dari dapur. Indra apa yang bekerja?",o:["Penciuman (hidung)","Penglihatan (mata)","Peraba (kulit)"],k:0,e:"Hidung menangkap zat berbau yang melayang di udara. Itu sebabnya hidung disebut indra penciuman.",
+r:["Bau apa yang paling kamu suka?","Apa yang berubah saat hidungmu tersumbat karena pilek?"],
+chips:[["Bau jeruk yang segar","Harum daun pandan & roti","Bau tanah setelah hujan"],["Sulit mencium bau makanan","Makanan terasa kurang sedap","Hidung terasa mampet"]],
+s:"Hanya cium bahan makanan. Jangan cium bahan kimia, cairan pembersih, atau bensin.",
+svg:`<svg viewBox="0 0 72 64" class="w-14 h-12 shrink-0" aria-hidden="true"><path d="M36 10 L26 42 Q24 50 34 50 L42 50 Q50 50 46 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 44 Q20 38 26 44" fill="none" stroke="#bbf7d0" stroke-width="3" stroke-linecap="round"/><path d="M10 35 Q18 28 24 35" fill="none" stroke="#bbf7d0" stroke-width="3" stroke-linecap="round"/></svg>`},
+{id:"lidah",n:"Lidah",ic:"👅",a:"#c2410c",t:"Lidah, si pencicip rasa",c:"Lidahmu punya bagian kecil yang peka terhadap rasa manis, asin, asam, dan pahit.",
+m:["Minta orang dewasa menyiapkan sedikit air gula, air garam, dan air jeruk nipis yang diencerkan.","Cicipi setetes demi setetes. Minum air putih di antara tiap rasa.","Tebak rasanya: manis, asin, atau asam?"],
+h:["Cicipi sedikit saja dulu.","Rasa jeruk nipis membuat wajah mengernyit.","Contoh: air gula terasa manis, air garam terasa asin."],
+q:"Rasa asam paling mudah dikenali pada…",o:["Gula","Jeruk nipis","Garam"],k:1,e:"Jeruk nipis rasanya asam. Lidah mengenalinya lewat bagian pengecapnya, jadi lidah disebut indra pengecap.",
+r:["Rasa mana yang paling kamu suka? Mana yang paling tidak?","Apakah makanan terasa sama saat kamu pilek? Mengapa?"],
+chips:[["Paling suka manis, kurang suka pahit","Suka asin & gurih","Asam jeruk bikin mata merem"],["Terasa hambar karena hidung tersumbat","Hidung & lidah bekerja sama","Rasa makanan berkurang"]],
+s:"Lakukan hanya dengan pengawasan orang dewasa. Jangan mencicipi benda yang bukan makanan.",
+svg:`<svg viewBox="0 0 72 64" class="w-14 h-12 shrink-0" aria-hidden="true"><path d="M16 20 Q36 28 56 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M22 23 L22 40 C22 52, 50 52, 50 40 L50 23 Z" fill="#fda4af" stroke="#fff" stroke-width="3.5"/><line x1="36" y1="24" x2="36" y2="43" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/></svg>`},
+{id:"kulit",n:"Kulit",ic:"✋",a:"#8a5a00",t:"Kulit, si perasa sentuhan",c:"Kulit menutupi seluruh tubuhmu dan merasakan sentuhan, suhu, kasar, dan halus.",
+m:["Masukkan beberapa benda ke dalam kantong, misalnya kain, sendok, batu kecil, dan bulu.","Masukkan tanganmu tanpa mengintip, lalu raba satu per satu.","Tebak bendanya dan ceritakan rasanya: halus, kasar, keras, lembut, atau dingin?"],
+h:["Raba dengan ujung jari dulu, lalu dengan seluruh telapak tangan.","Sendok terasa dingin dan keras. Kain terasa lembut.","Contoh: terasa dingin dan licin, kemungkinan sendok."],
+q:"Kamu memegang es batu dan merasa dingin. Indra mana yang bekerja?",o:["Pendengaran","Penciuman","Peraba (kulit)"],k:2,e:"Kulit adalah indra peraba. Ia merasakan dingin, panas, halus, dan kasar.",
+r:["Benda mana yang paling sulit kamu tebak? Mengapa?","Mengapa kita perlu bisa merasakan panas dan dingin?"],
+chips:[["Batu kecil karena bentuknya mirip penghapus","Kain lembut mudah ditebak","Sendok terasa dingin & licin"],["Agar tubuh terlindung dari luka bakar","Supaya cepat menghindar dari bahaya","Membantu memilih pakaian sesuai cuaca"]],
+s:"Jangan menyentuh benda tajam atau air yang sangat panas.",
+svg:`<svg viewBox="0 0 72 64" class="w-14 h-12 shrink-0" aria-hidden="true"><path d="M24 34 L24 16 A3 3 0 0 1 30 16 L30 30 L30 12 A3 3 0 0 1 36 12 L36 30 L36 14 A3 3 0 0 1 42 14 L42 32 L42 20 A3 3 0 0 1 48 20 L48 42 C48 52, 22 52, 20 40 L16 32 A3 3 0 0 1 21 29 Z" fill="#fef3c7" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`}
+];
+
+const CHALLENGES=[
+{id:"c1",story:"Siti mencium aroma harum masakan ibu dari ruang tamu sebelum masuk ke dapur.",ans:"hidung",why:"Hidung menangkap bau harum yang terbawa udara."},
+{id:"c2",story:"Beni langsung menarik tangannya saat tidak sengaja menyentuh cangkir teh yang masih panas.",ans:"kulit",why:"Kulit merasakan suhu panas sehingga melindungi tubuh dari bahaya."},
+{id:"c3",story:"Lani mengenali suara bel masuk sekolah berbunyi dari halaman kelas.",ans:"telinga",why:"Telinga menangkap getaran bunyi bel."},
+{id:"c4",story:"Edo membedakan rasa manis buah mangga matang dan rasa asam jeruk nipis.",ans:"lidah",why:"Lidah adalah indra pengecap yang mengenali rasa manis dan asam."},
+{id:"c5",story:"Dayu melihat lampu lalu lintas berubah menjadi hijau sehingga ia boleh menyeberang.",ans:"mata",why:"Mata menangkap cahaya dan warna lampu lalu lintas."}
+];
+
+function createDefaultState(){
+  const missions={};
+  SENSES.forEach(s=>{missions[s.id]={steps:[false,false,false],hint:0,pick:null,notes:["",""],badgeCelebrated:false}});
+  return {studentName:"",avatar:"kancil",theme:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light",curTab:"mulai",missions,challenge:{answers:{},celebrated:false},updatedAt:0};
+}
+function normalizeState(parsed){
+  const def=createDefaultState();
+  const merged=Object.assign({},def,parsed);
+  merged.missions=Object.assign({},def.missions,(parsed&&parsed.missions)||{});
+  SENSES.forEach(s=>{
+    merged.missions[s.id]=Object.assign({},def.missions[s.id],merged.missions[s.id]||{});
+    const m=merged.missions[s.id];
+    if(!Array.isArray(m.steps)||m.steps.length!==3)m.steps=[false,false,false];
+    if(!Array.isArray(m.notes)||m.notes.length!==2)m.notes=["",""];
+  });
+  merged.challenge=Object.assign({},def.challenge,(parsed&&parsed.challenge)||{});
+  if(merged.curTab==="guru")merged.curTab="mulai";
+  return merged;
+}
+function loadState(){
+  try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return createDefaultState();return normalizeState(JSON.parse(raw));}
+  catch(e){return createDefaultState();}
+}
+let state=loadState();
+
+/* ===== Cloud (server) sync ===== */
+let cloudDb=null,cloudUid=null,isTeacher=false,syncTimer=null,syncStatus="local",teacherDocs=[],teacherOpen=null,teacherLoaded=false,unsubTeacher=null;
+
+function setSync(st){
+  syncStatus=st;
+  const el=document.getElementById("sync-status");
+  if(!el)return;
+  const map={local:"💾 Tersimpan di perangkat",syncing:"☁️ Menyimpan ke server…",synced:"☁️ Tersimpan di server & perangkat",error:"⚠️ Server gagal, aman di perangkat",noname:"💾 Isi nama agar guru bisa melihat nilaimu"};
+  el.textContent=map[st]||map.local;
+}
+function gradeOf(badges,score){return Math.round((badges/5)*50+(score/5)*50);}
+
+function buildSummary(){
+  const badgeList=SENSES.filter(isSenseCompleted).map(s=>s.id);
+  const notes={};
+  SENSES.forEach(s=>{notes[s.id]=state.missions[s.id].notes.slice()});
+  const cs=challengeScore();
+  return {name:state.studentName.trim(),avatar:state.avatar,badges:badgeList.length,badgeList,challengeScore:cs,challengeAnswered:Object.keys(state.challenge.answers).length,grade:gradeOf(badgeList.length,cs),notes,updatedAt:state.updatedAt,state:JSON.stringify(state)};
+}
+function scheduleSync(){
+  if(!cloudDb||!cloudUid)return;
+  if(!state.studentName.trim()){setSync("noname");return;}
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(pushToServer,1500);
+}
+async function pushToServer(){
+  if(!cloudDb||!cloudUid||!state.studentName.trim())return;
+  setSync("syncing");
+  try{await cloudDb.collection("progress").doc(cloudUid).set(buildSummary());setSync("synced");}
+  catch(e){setSync("error");}
+}
+function saveState(){
+  state.updatedAt=Date.now();
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
+  scheduleSync();
+}
+
+async function initCloud(){
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const db=await window.claude.use("db");
+    const user=await window.claude.use("user");
+    if(!db||!user)return;
+    cloudDb=db;
+    cloudUid=await user.id();
+    try{isTeacher=!!(await user.canEdit());}catch(e){isTeacher=false;}
+    try{
+      const snap=await db.collection("progress").doc(cloudUid).get();
+      if(snap.exists){
+        const d=snap.data()||{};
+        if((d.updatedAt||0)>(state.updatedAt||0)&&d.state){
+          const theme=state.theme;
+          state=normalizeState(JSON.parse(d.state));
+          state.theme=theme;
+          try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
+          showToast("☁️ Progres dari server berhasil dimuat.");
+        }else if(state.studentName.trim()){pushToServer();}
+      }else if(state.studentName.trim()){pushToServer();}
+    }catch(e){setSync("error");}
+    if(syncStatus!=="error")setSync(state.studentName.trim()?(syncStatus==="synced"?"synced":"local"):"noname");
+    if(cloudDb&&syncStatus==="local")setSync("synced");
+    if(isTeacher)subscribeTeacher();
+    render();
+  }catch(e){}
+}
+function subscribeTeacher(){
+  if(unsubTeacher||!cloudDb)return;
+  try{
+    unsubTeacher=cloudDb.collection("progress").onSnapshot(snap=>{
+      teacherDocs=snap.docs.map(d=>Object.assign({id:d.id},d.data()||{}));
+      teacherLoaded=true;
+      if(state.curTab==="guru")render();
+    },()=>{teacherLoaded=true;if(state.curTab==="guru")render();});
+  }catch(e){}
+}
+
+/* ===== UI helpers ===== */
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme",state.theme);
+  const i=document.getElementById("theme-icon"),l=document.getElementById("theme-label");
+  if(i&&l){if(state.theme==="dark"){i.textContent="☀️";l.textContent="Mode Terang";}else{i.textContent="🌙";l.textContent="Mode Gelap";}}
+}
+let audioCtx=null;
+function playTone(type){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!audioCtx)audioCtx=new AC();if(audioCtx.state==="suspended")audioCtx.resume();
+    const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    if(type==="step"){osc.type="sine";osc.frequency.setValueAtTime(523.25,now);osc.frequency.exponentialRampToValueAtTime(659.25,now+.12);gain.gain.setValueAtTime(.14,now);gain.gain.exponentialRampToValueAtTime(.001,now+.16);osc.start(now);osc.stop(now+.17);}
+    else if(type==="correct"||type==="badge"){osc.type="triangle";[523.25,659.25,783.99,1046.5].forEach((f,i)=>osc.frequency.setValueAtTime(f,now+i*.11));gain.gain.setValueAtTime(.18,now);gain.gain.exponentialRampToValueAtTime(.001,now+.55);osc.start(now);osc.stop(now+.56);}
+    else if(type==="wrong"){osc.type="sine";osc.frequency.setValueAtTime(300,now);osc.frequency.linearRampToValueAtTime(240,now+.2);gain.gain.setValueAtTime(.14,now);gain.gain.exponentialRampToValueAtTime(.001,now+.24);osc.start(now);osc.stop(now+.25);}
+    else if(type==="bell"){osc.type="sine";osc.frequency.setValueAtTime(880,now);osc.frequency.exponentialRampToValueAtTime(440,now+1.2);gain.gain.setValueAtTime(.22,now);gain.gain.exponentialRampToValueAtTime(.001,now+1.4);osc.start(now);osc.stop(now+1.45);}
+  }catch(e){}
+}
+let isSpeaking=false;
+function stopSpeech(){if("speechSynthesis" in window)window.speechSynthesis.cancel();isSpeaking=false;updateSpeakButtons();}
+function updateSpeakButtons(){document.querySelectorAll("[data-action='speak']").forEach(b=>{b.innerHTML=isSpeaking?"<span>⏹️</span><span>Hentikan Suara</span>":"<span>🔊</span><span>Bacakan Teks</span>";});}
+function speakSense(id){
+  if(!("speechSynthesis" in window)){showToast("Maaf, browser ini belum mendukung fitur pembaca suara.");return;}
+  if(isSpeaking){stopSpeech();return;}
+  const s=SENSES.find(x=>x.id===id);if(!s)return;
+  const u=new SpeechSynthesisUtterance(`${s.t}. Ceritanya: ${s.c} Misimu: Langkah pertama, ${s.m[0]} Langkah kedua, ${s.m[1]} Langkah ketiga, ${s.m[2]} Ingat keselamatan: ${s.s}`);
+  u.lang="id-ID";u.rate=.94;u.pitch=1.05;
+  u.onstart=()=>{isSpeaking=true;updateSpeakButtons();};
+  u.onend=u.onerror=()=>{isSpeaking=false;updateSpeakButtons();};
+  window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+}
+function launchConfetti(){
+  const cv=document.getElementById("confetti-canvas");if(!cv)return;
+  const ctx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const cols=["#1f5fd6","#7a3fc7","#17794c","#c2410c","#f59e0b","#ec4899"];
+  const ps=Array.from({length:65},()=>({x:Math.random()*cv.width,y:-20-Math.random()*120,w:8+Math.random()*7,h:8+Math.random()*7,c:cols[Math.floor(Math.random()*cols.length)],vy:3+Math.random()*4,vx:-2+Math.random()*4,r:Math.random()*360,vr:-6+Math.random()*12}));
+  let f=0;
+  (function fr(){f++;ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r*Math.PI/180);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});if(f<110)requestAnimationFrame(fr);else ctx.clearRect(0,0,cv.width,cv.height);})();
+}
+let toastTimer=null;
+function showToast(msg){
+  const b=document.getElementById("toast-box"),t=document.getElementById("toast-msg");if(!b||!t)return;
+  t.textContent=msg;b.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>b.classList.add("hidden"),3000);
+}
+
+let earSeconds=60,earRunning=false,earInterval=null;
+function formatTime(s){return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;}
+function updateTimerUI(){
+  const d=document.getElementById("ear-timer-display"),b=document.getElementById("ear-timer-bar"),btn=document.getElementById("ear-timer-toggle");
+  if(d)d.textContent=formatTime(earSeconds);
+  if(b)b.style.width=`${((60-earSeconds)/60)*100}%`;
+  if(btn)btn.innerHTML=earRunning?"⏸️ Jeda":(earSeconds===0?"✅ Selesai":(earSeconds<60?"▶️ Lanjutkan":"▶️ Mulai 1 Menit"));
+}
+function toggleEarTimer(){
+  if(earRunning){clearInterval(earInterval);earRunning=false;updateTimerUI();return;}
+  if(earSeconds===0)earSeconds=60;
+  earRunning=true;updateTimerUI();
+  earInterval=setInterval(()=>{if(earSeconds>0){earSeconds--;updateTimerUI();if(earSeconds===0){clearInterval(earInterval);earRunning=false;updateTimerUI();playTone("bell");showToast("🔔 Waktu 1 menit selesai! Buka matamu dan catat bunyi yang kamu dengar.");}}},1000);
+}
+function resetEarTimer(){clearInterval(earInterval);earRunning=false;earSeconds=60;updateTimerUI();}
+
+function escapeHtml(str){return String(str==null?"":str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function isMissionStepsDone(id){const m=state.missions[id];return m&&m.steps.every(Boolean);}
+function isSenseCompleted(s){return isMissionStepsDone(s.id)&&state.missions[s.id].pick===s.k;}
+function completedCount(){return SENSES.filter(isSenseCompleted).length;}
+function challengeScore(){let c=0;CHALLENGES.forEach(x=>{if(state.challenge.answers[x.id]===x.ans)c++;});return c;}
+function checkBadgeUnlock(sense){
+  const m=state.missions[sense.id];
+  if(isSenseCompleted(sense)&&!m.badgeCelebrated){m.badgeCelebrated=true;saveState();playTone("badge");launchConfetti();showToast(`🎉 Hebat! Lencana ${sense.n} berhasil dibuka!`);}
+}
+
+/* ===== Render ===== */
+function renderHeader(){
+  const av=AVATARS.find(a=>a.id===state.avatar)||AVATARS[0];
+  document.getElementById("header-avatar").textContent=av.icon;
+  document.getElementById("header-name").textContent=state.studentName.trim()||"Penjelajah Cilik";
+  const c=completedCount();
+  document.getElementById("badge-counter").textContent=`${c} / 5 ★`;
+  document.getElementById("progress-fill").style.width=`${(c/5)*100}%`;
+  document.getElementById("star-row").innerHTML=SENSES.map(s=>{const d=isSenseCompleted(s);return `<span class="inline-flex items-center gap-1 ${d?"text-amber-500 font-extrabold":""}"><span>${d?"★":"☆"}</span><span class="hidden sm:inline">${s.n}</span></span>`;}).join("");
+}
+function tabBtn(val,icon,label,sub,bg,active,extra){
+  return `<button type="button" data-action="go" data-val="${val}" aria-current="${active}" class="sense-btn flex flex-col items-center justify-center p-2 border-2 text-center ${extra||""}" style="${active?`background-color:${bg};border-color:${bg};color:#fff;`:"background-color:var(--card);border-color:var(--line);color:var(--ink);"}"><span class="text-xl leading-none mb-1">${icon}</span><span class="text-xs sm:text-sm font-extrabold">${label}</span><span class="text-[11px] font-bold opacity-80">${sub}</span></button>`;
+}
+function renderTabs(){
+  const el=document.getElementById("tabs");
+  const cDone=Object.keys(state.challenge.answers).length===CHALLENGES.length;
+  el.className=`grid grid-cols-4 ${isTeacher?"sm:grid-cols-8":"sm:grid-cols-7"} gap-2 mb-5 no-print`;
+  let h=tabBtn("mulai","🧭","Mulai","Profil","#16213a",state.curTab==="mulai");
+  SENSES.forEach(s=>{h+=tabBtn(s.id,s.ic,s.n,isSenseCompleted(s)?"★ Selesai":"Misi",s.a,state.curTab===s.id);});
+  h+=tabBtn("tantangan","🏆","Tantangan",cDone?`${challengeScore()}/5 Poin`:"Mini-Game","#b45309",state.curTab==="tantangan","col-span-2 sm:col-span-1");
+  if(isTeacher)h+=tabBtn("guru","📊","Guru","Pantau Nilai","#0f766e",state.curTab==="guru");
+  el.innerHTML=h;
+}
+
+function renderStartTab(){
+  const avBtns=AVATARS.map(av=>{const sel=state.avatar===av.id;return `<button type="button" data-action="set-avatar" data-val="${av.id}" aria-pressed="${sel}" class="sense-btn p-3 border-2 flex flex-col items-center justify-center gap-1 text-center" style="${sel?"background-color:#1f5fd6;border-color:#1f5fd6;color:#fff;":"background-color:var(--bg);border-color:var(--line);color:var(--ink);"}"><span class="text-3xl">${av.icon}</span><span class="text-xs font-extrabold">${av.label}</span></button>`;}).join("");
+  return `<div class="card-surface overflow-hidden">
+  <div class="p-5 sm:p-6 text-white flex items-center gap-4" style="background:linear-gradient(135deg,#16213a 0%,#1f5fd6 100%)"><span class="text-4xl sm:text-5xl">🧭</span><div><h2 class="text-xl sm:text-2xl font-black leading-tight">Halo, Penjelajah!</h2><p class="text-sm sm:text-base text-blue-100 mt-0.5">Siapkan dirimu untuk berpetualang mengenal pancaindra.</p></div></div>
+  <div class="p-5 sm:p-6 space-y-6">
+    <div class="p-4 sm:p-5 rounded-2xl border-2" style="background:var(--bg);border-color:var(--line)">
+      <h3 class="text-lg font-extrabold mb-3 flex items-center gap-2"><span>🪪</span><span>Kartu Identitas Penjelajah</span></h3>
+      <label for="student-name-input" class="block text-sm font-extrabold mb-1.5">Nama Lengkap atau Nama Panggilanmu:</label>
+      <input id="student-name-input" type="text" maxlength="40" value="${escapeHtml(state.studentName)}" placeholder="Contoh: Aisyah Putri / Budi" class="w-full px-4 py-3 rounded-xl border-2 font-bold text-base mb-1.5 focus:outline-none" style="background:var(--card);border-color:var(--line);color:var(--ink)">
+      <p class="text-xs font-bold mb-4" style="color:var(--mute)">Isi nama dengan benar supaya gurumu bisa melihat nilaimu.</p>
+      <div class="text-sm font-extrabold mb-2">Pilih Avatar Penjelajahmu:</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${avBtns}</div>
+    </div>
+    <div><h3 class="text-lg font-extrabold mb-1.5">Tubuhmu punya lima alat untuk mengenal dunia</h3><p>Mata, telinga, hidung, lidah, dan kulit. Di sini kamu tidak menghafal. Kamu mencoba sendiri, lalu menyimpulkan.</p></div>
+    <div><h3 class="text-lg font-extrabold mb-2">Cara memakai modul ini</h3>
+      <ol class="list-decimal pl-6 space-y-1.5"><li>Isi nama dan pilih avatarmu di atas.</li><li>Pilih satu indra di bagian atas.</li><li>Lakukan misinya di dunia nyata dan centang setiap langkahnya.</li><li>Kalau bingung, buka petunjuk. Mulai dari yang paling sedikit.</li><li>Jawab satu soal, lalu tulis temuanmu di ruang refleksi.</li></ol>
+      <p class="mt-3 font-bold text-emerald-700 dark:text-emerald-400">★ Kamu dapat lencana bintang saat semua langkah misi dicentang dan soal dijawab dengan benar.</p></div>
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+      <button type="button" data-action="go" data-val="mata" class="sense-btn px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white text-base shadow-md flex items-center gap-2"><span>👁️</span><span>Mulai dari Mata</span></button>
+      <button type="button" data-action="open-reset" class="sense-btn px-4 py-3 border-2 text-sm flex items-center gap-2" style="border-color:var(--line);color:var(--mute)"><span>🔄</span><span>Mulai Ulang / Ganti Siswa</span></button>
+    </div>
+    <div class="p-4 rounded-xl border-2 border-dashed text-sm" style="border-color:var(--line);color:var(--mute)"><strong>Catatan untuk guru dan orang tua:</strong> Aktivitas dilakukan di dunia nyata, layar hanya menjadi pemandu. Pendampingan orang dewasa dianjurkan, terutama untuk misi lidah dan hidung. Progres tersimpan otomatis di perangkat siswa dan, bila siswa masuk lewat tautan yang dibagikan guru, juga di server sehingga guru dapat memantau nilai di tab Guru.</div>
+  </div></div>`;
+}
+
+function renderSenseTab(sense){
+  const m=state.missions[sense.id],allDone=isMissionStepsDone(sense.id),ok=m.pick===sense.k,unlocked=isSenseCompleted(sense);
+  const stepsHtml=sense.m.map((t,i)=>{const ch=m.steps[i];return `<label class="flex items-start gap-3.5 p-3.5 rounded-xl border-2 cursor-pointer" style="background:${ch?"var(--ok)":"var(--bg)"};border-color:${ch?sense.a:"var(--line)"}"><input type="checkbox" class="step-checkbox mt-0.5" data-action="toggle-step" data-sense="${sense.id}" data-idx="${i}" ${ch?"checked":""}><span class="flex-1 ${ch?"font-bold":""}"><span class="inline-block text-xs font-black uppercase px-2 py-0.5 rounded-md mr-1.5 text-white" style="background:${sense.a}">Langkah ${i+1}</span><span>${t}</span></span></label>`;}).join("");
+  const timer=sense.id==="telinga"?`<div class="p-4 sm:p-5 rounded-2xl border-2 mt-4" style="background:var(--bg);border-color:${sense.a}"><div class="flex flex-wrap items-center justify-between gap-3 mb-3"><div class="flex items-center gap-2.5"><span class="text-2xl">⏱️</span><div><div class="font-extrabold text-base">Pengatur Waktu 1 Menit</div><div class="text-xs font-semibold" style="color:var(--mute)">Pejamkan mata, dengarkan bunyi sampai lonceng berbunyi.</div></div></div><div id="ear-timer-display" class="text-3xl font-black tabular-nums px-4 py-1.5 rounded-xl text-white" style="background:${sense.a}">${formatTime(earSeconds)}</div></div><div class="w-full h-3 rounded-full overflow-hidden mb-3" style="background:var(--card);border:1px solid var(--line)"><div id="ear-timer-bar" class="h-full transition-all duration-300" style="width:${((60-earSeconds)/60)*100}%;background:${sense.a}"></div></div><div class="flex flex-wrap gap-2.5"><button type="button" id="ear-timer-toggle" data-action="timer-toggle" class="sense-btn px-4 py-2 text-white text-sm shadow-sm" style="background:${sense.a}">${earRunning?"⏸️ Jeda":(earSeconds<60&&earSeconds>0?"▶️ Lanjutkan":"▶️ Mulai 1 Menit")}</button><button type="button" data-action="timer-reset" class="sense-btn px-4 py-2 border-2 text-sm" style="background:var(--card);border-color:var(--line);color:var(--ink)">🔄 Ulangi</button></div></div>`:"";
+  let hints="";for(let i=0;i<m.hint;i++)hints+=`<div class="p-3.5 rounded-xl mb-2.5 border-l-4 text-base" style="background:var(--bg);border-color:${sense.a}"><strong>💡 Petunjuk ${i+1}:</strong> ${sense.h[i]}</div>`;
+  const opts=sense.o.map((t,i)=>{const p=m.pick===i;return `<button type="button" data-action="pick-quiz" data-sense="${sense.id}" data-val="${i}" aria-pressed="${p}" class="sense-btn w-full text-left px-4 py-3.5 mb-2.5 border-2 flex items-center justify-between" style="background:var(--card);border-color:${p?sense.a:"var(--line)"};border-width:${p?"3px":"2px"};color:var(--ink)"><span>${t}</span><span class="text-sm font-black">${p?"● Dipilih":"○"}</span></button>`;}).join("");
+  let fb="";
+  if(m.pick!==null)fb=ok?`<div role="status" class="p-4 rounded-xl font-bold mt-2" style="background:var(--ok);color:var(--ok-ink)">✓ Benar! ${sense.e}${allDone?"":" <span class='underline'>Centang semua 3 langkah misimu di atas supaya lencananya terbuka!</span>"}</div>`:`<div role="status" class="p-4 rounded-xl font-bold mt-2" style="background:var(--warn);color:var(--warn-ink)">✗ Belum tepat. Baca petunjuk, lalu coba pilih lagi ya!</div>`;
+  const refl=sense.r.map((q,qi)=>{const chips=(sense.chips[qi]||[]).map(c=>`<button type="button" data-action="add-chip" data-sense="${sense.id}" data-note-idx="${qi}" data-chip="${escapeHtml(c)}" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border active:scale-95" style="background:var(--bg);border-color:var(--line);color:var(--ink)">+ ${escapeHtml(c)}</button>`).join("");return `<div class="mb-4"><label for="ref-${sense.id}-${qi}" class="block font-extrabold mb-1.5">${q}</label><div class="flex flex-wrap gap-1.5 mb-2">${chips}</div><textarea id="ref-${sense.id}-${qi}" data-note-sense="${sense.id}" data-note-idx="${qi}" placeholder="Ketuk ide di atas atau ketik ceritamu di sini..." class="w-full min-h-[84px] p-3.5 rounded-xl border-2 text-base resize-y" style="background:var(--bg);border-color:var(--line);color:var(--ink)">${escapeHtml(m.notes[qi])}</textarea></div>`;}).join("");
+  const ci=SENSES.findIndex(x=>x.id===sense.id),next=ci<SENSES.length-1?SENSES[ci+1]:null;
+  return `<article class="card-surface overflow-hidden" style="--accent:${sense.a}">
+  <div class="p-5 sm:p-6 text-white flex flex-wrap items-center justify-between gap-4" style="background:${sense.a}"><div class="flex items-center gap-3.5">${sense.svg}<div><div class="text-xs font-extrabold uppercase tracking-wider opacity-90">Misi Indra ${ci+1} dari 5</div><h2 class="text-xl sm:text-2xl font-black leading-tight">${sense.t}</h2></div></div>
+  <button type="button" data-action="speak" data-sense="${sense.id}" class="sense-btn px-4 py-2 bg-white/20 hover:bg-white/30 text-white border border-white/40 text-sm flex items-center gap-2"><span>${isSpeaking?"⏹️":"🔊"}</span><span>${isSpeaking?"Hentikan Suara":"Bacakan Teks"}</span></button></div>
+  <div class="p-5 sm:p-6 space-y-6">
+    <section><h3 class="text-lg font-extrabold mb-1.5 flex items-center gap-2"><span>📖</span><span>Ceritanya</span></h3><p>${sense.c}</p></section>
+    <section><div class="flex items-center justify-between mb-2.5"><h3 class="text-lg font-extrabold flex items-center gap-2"><span>🎯</span><span>Misimu</span></h3><span class="text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:var(--bg);color:var(--mute)">${m.steps.filter(Boolean).length}/3 Langkah Selesai</span></div><div class="space-y-2.5">${stepsHtml}</div>${timer}</section>
+    <section><h3 class="text-lg font-extrabold mb-2">Butuh petunjuk?</h3>${hints}${m.hint<3?`<button type="button" data-action="open-hint" data-sense="${sense.id}" class="sense-btn px-4 py-2.5 border-2 text-sm" style="background:var(--card);border-color:var(--line);color:var(--ink)">💡 ${m.hint===0?"Tampilkan petunjuk":`Petunjuk berikutnya (${m.hint}/3)`}</button>`:`<p class="text-sm font-bold" style="color:var(--mute)">Semua 3 petunjuk sudah dibuka.</p>`}</section>
+    <section><h3 class="text-lg font-extrabold mb-1.5">Soal singkat</h3><p class="font-bold mb-3">${sense.q}</p><div>${opts}</div>${fb}</section>
+    <section><h3 class="text-lg font-extrabold mb-1">Ruang refleksi</h3><p class="text-sm mb-3" style="color:var(--mute)">Ketuk tombol ide cepat untuk membantu menyusun kalimatmu!</p>${refl}<p class="text-xs font-bold text-emerald-600 dark:text-emerald-400">✓ Catatanmu tersimpan otomatis.</p></section>
+    <div class="p-4 rounded-xl border-2 border-dashed text-sm" style="border-color:var(--line);color:var(--mute)"><strong>⚠️ Keselamatan:</strong> ${sense.s}</div>
+    ${unlocked?`<div class="p-4 rounded-2xl font-extrabold flex flex-wrap items-center justify-between gap-3 animate-pop" style="background:var(--ok);color:var(--ok-ink)"><div class="flex items-center gap-2.5 text-base sm:text-lg"><span class="text-2xl">★</span><span>Lencana ${sense.n} kamu dapatkan!</span></div>${next?`<button type="button" data-action="go" data-val="${next.id}" class="sense-btn px-4 py-2 text-white text-sm shadow" style="background:${next.a}">Lanjut ke ${next.n} →</button>`:`<button type="button" data-action="go" data-val="tantangan" class="sense-btn px-4 py-2 bg-amber-600 text-white text-sm shadow">Coba Tantangan Akhir 🏆 →</button>`}</div>`:""}
+  </div></article>`;
+}
+
+function renderChallengeTab(){
+  const score=challengeScore(),all=Object.keys(state.challenge.answers).length===CHALLENGES.length;
+  const cards=CHALLENGES.map((it,idx)=>{
+    const ua=state.challenge.answers[it.id],ans=Boolean(ua),right=ua===it.ans;
+    const btns=SENSES.map(s=>{const p=ua===s.id;return `<button type="button" data-action="answer-challenge" data-cid="${it.id}" data-val="${s.id}" class="sense-btn px-3 py-2 border-2 text-xs sm:text-sm flex items-center justify-center gap-1.5" style="${p?`background:${s.a};border-color:${s.a};color:#fff;`:"background:var(--card);border-color:var(--line);color:var(--ink);"}"><span>${s.ic}</span><span>${s.n}</span></button>`;}).join("");
+    return `<div class="p-4 sm:p-5 rounded-2xl border-2" style="background:var(--bg);border-color:${ans?(right?"#16a34a":"#d97706"):"var(--line)"}"><div class="text-xs font-black uppercase tracking-wider mb-1" style="color:var(--mute)">Kasus ${idx+1} dari 5</div><p class="font-bold text-base sm:text-lg mb-3">${it.story}</p><div class="grid grid-cols-2 sm:grid-cols-5 gap-2">${btns}</div>${ans?`<div role="status" class="mt-3 p-3 rounded-xl text-sm font-bold" style="background:${right?"var(--ok)":"var(--warn)"};color:${right?"var(--ok-ink)":"var(--warn-ink)"}">${right?`✓ Tepat sekali! ${it.why}`:"✗ Kurang tepat. Coba pikirkan: indra apa yang bekerja pada peristiwa itu?"}</div>`:""}</div>`;
+  }).join("");
+  return `<div class="card-surface overflow-hidden">
+  <div class="p-5 sm:p-6 text-white flex flex-wrap items-center justify-between gap-4" style="background:linear-gradient(135deg,#b45309 0%,#d97706 100%)"><div class="flex items-center gap-3.5"><span class="text-4xl">🏆</span><div><h2 class="text-xl sm:text-2xl font-black leading-tight">Tantangan Penjelajah Pancaindra</h2><p class="text-sm text-amber-100 mt-0.5">Cocokkan 5 kejadian sehari-hari dengan indra yang tepat!</p></div></div><div class="px-4 py-2 rounded-2xl bg-black/25 font-black text-lg">Skor: ${score} / 5 ★</div></div>
+  <div class="p-5 sm:p-6 space-y-4">${cards}${all?`<div class="p-5 rounded-2xl border-2 text-center space-y-3 animate-pop" style="background:var(--ok);border-color:#16a34a;color:var(--ok-ink)"><div class="text-4xl">${score===5?"🎉🏆🎉":"🌟👏🌟"}</div><h3 class="text-xl font-black">${score===5?"Luar Biasa! Nilai Sempurna 5/5!":`Hebat! Kamu berhasil menjawab ${score} dari 5 tantangan dengan benar!`}</h3><p class="text-sm font-bold">Lihat hasil lengkap dan cetak sertifikatmu di Kartu Laporan.</p><div class="flex flex-wrap justify-center gap-3 pt-1"><button type="button" data-action="reset-challenge" class="sense-btn px-4 py-2 border-2 text-sm bg-white text-slate-900 border-slate-300">🔄 Ulangi Tantangan</button><button type="button" data-action="go" data-val="laporan" class="sense-btn px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm shadow">📜 Buka Sertifikat &amp; Laporan</button></div></div>`:""}</div></div>`;
+}
+
+function renderReportTab(){
+  const av=AVATARS.find(a=>a.id===state.avatar)||AVATARS[0],sName=state.studentName.trim()||"Penjelajah Cilik",badges=completedCount(),cs=challengeScore();
+  const today=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  const bItems=SENSES.map(s=>{const d=isSenseCompleted(s);return `<div class="p-3 rounded-xl border-2 text-center" style="border-color:${d?s.a:"var(--line)"};background:var(--bg)"><div class="text-2xl">${s.ic}</div><div class="font-extrabold text-sm mt-1">${s.n}</div><div class="text-xs font-black mt-0.5 ${d?"text-emerald-600 dark:text-emerald-400":"opacity-60"}">${d?"★ Lencana Diraih":"Belum Selesai"}</div></div>`;}).join("");
+  const refl=SENSES.map(s=>{const m=state.missions[s.id],n1=m.notes[0].trim()||"(Belum diisi)",n2=m.notes[1].trim()||"(Belum diisi)";return `<div class="p-3.5 rounded-xl border print-page-break" style="border-color:var(--line);background:var(--bg)"><div class="font-extrabold text-base mb-1" style="color:${s.a}">${s.ic} Refleksi Indra ${s.n}</div><div class="text-sm space-y-1"><p><strong>1. ${s.r[0]}</strong><br><span style="color:var(--mute)">Jawaban: ${escapeHtml(n1)}</span></p><p><strong>2. ${s.r[1]}</strong><br><span style="color:var(--mute)">Jawaban: ${escapeHtml(n2)}</span></p></div></div>`;}).join("");
+  return `<div class="space-y-4">
+  <div class="card-surface p-4 flex flex-wrap items-center justify-between gap-3 no-print"><button type="button" data-action="go" data-val="mulai" class="sense-btn px-4 py-2 border-2 text-sm" style="border-color:var(--line);color:var(--ink)">← Kembali ke Misi</button><div class="flex flex-wrap gap-2.5"><button type="button" data-action="copy-report" class="sense-btn px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm flex items-center gap-1.5 shadow"><span>📋</span><span>Salin Laporan untuk Guru</span></button><button type="button" data-action="print-report" class="sense-btn px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm flex items-center gap-1.5 shadow"><span>🖨️</span><span>Cetak Sertifikat</span></button></div></div>
+  <div class="card-surface p-6 sm:p-8 print-only-area">
+    <div class="text-center border-b-2 pb-5 mb-6" style="border-color:var(--line)"><div class="text-sm font-black uppercase tracking-widest text-amber-600 mb-1">Sertifikat &amp; Laporan Belajar IPAS Kelas 3 SD</div><h2 class="text-2xl sm:text-3xl font-black mb-3">Penjelajah Pancaindra</h2><div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-2xl border-2 mb-2" style="background:var(--bg);border-color:var(--line)"><span class="text-3xl">${av.icon}</span><span class="text-xl sm:text-2xl font-black">${escapeHtml(sName)}</span></div><p class="text-sm font-semibold mt-1" style="color:var(--mute)">Tanggal Laporan: ${today}</p></div>
+    <div class="grid grid-cols-3 gap-3 mb-6">
+      <div class="p-3 sm:p-4 rounded-2xl border-2 text-center" style="border-color:var(--line);background:var(--bg)"><div class="text-xs font-extrabold uppercase" style="color:var(--mute)">Lencana</div><div class="text-xl sm:text-3xl font-black text-amber-500 mt-1">${badges} / 5 ★</div></div>
+      <div class="p-3 sm:p-4 rounded-2xl border-2 text-center" style="border-color:var(--line);background:var(--bg)"><div class="text-xs font-extrabold uppercase" style="color:var(--mute)">Tantangan</div><div class="text-xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 mt-1">${cs} / 5</div></div>
+      <div class="p-3 sm:p-4 rounded-2xl border-2 text-center" style="border-color:var(--line);background:var(--bg)"><div class="text-xs font-extrabold uppercase" style="color:var(--mute)">Nilai Akhir</div><div class="text-xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1">${gradeOf(badges,cs)}</div></div>
+    </div>
+    <p class="text-xs mb-5" style="color:var(--mute)">Nilai Akhir = 50% dari lencana misi + 50% dari skor tantangan akhir (skala 0–100).</p>
+    <h3 class="text-lg font-extrabold mb-2.5">Perolehan Lencana Pancaindra</h3><div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">${bItems}</div>
+    <h3 class="text-lg font-extrabold mb-2.5">Catatan Hasil Pengamatan &amp; Refleksi Siswa</h3><div class="space-y-3">${refl}</div>
+  </div></div>`;
+}
+
+function fmtDate(ts){return ts?new Date(ts).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"-";}
+function renderTeacherTab(){
+  const docs=teacherDocs.filter(d=>d.name).sort((a,b)=>String(a.name).localeCompare(String(b.name),"id"));
+  const n=docs.length,avg=n?Math.round(docs.reduce((s,d)=>s+(Number(d.grade)||0),0)/n):0;
+  const done=docs.filter(d=>Number(d.badges)===5&&Number(d.challengeAnswered)===5).length;
+  const rows=docs.map(d=>{
+    const open=teacherOpen===d.id,av=(AVATARS.find(a=>a.id===d.avatar)||AVATARS[0]).icon,g=Number(d.grade)||0;
+    const gc=g>=75?"#16a34a":(g>=50?"#d97706":"#dc2626");
+    let det="";
+    if(open){det=`<tr><td colspan="6" style="background:var(--bg)"><div class="space-y-2 text-sm">${SENSES.map(s=>{const nt=(d.notes&&d.notes[s.id])||["",""];const got=Array.isArray(d.badgeList)&&d.badgeList.includes(s.id);return `<div><strong style="color:${s.a}">${s.ic} ${s.n} ${got?"★":"☆"}</strong><br><span style="color:var(--mute)">1) ${escapeHtml(String(nt[0]||"").trim()||"-")}<br>2) ${escapeHtml(String(nt[1]||"").trim()||"-")}</span></div>`;}).join("")}</div></td></tr>`;}
+    return `<tr><td class="font-extrabold">${av} ${escapeHtml(d.name)}</td><td>${Number(d.badges)||0}/5 ★</td><td>${Number(d.challengeScore)||0}/5 <span style="color:var(--mute)">(${Number(d.challengeAnswered)||0}/5 dijawab)</span></td><td class="font-black" style="color:${gc}">${g}</td><td style="color:var(--mute)">${fmtDate(d.updatedAt)}</td><td><button type="button" data-action="teacher-toggle" data-val="${escapeHtml(d.id)}" class="sense-btn px-3 py-1.5 border-2 text-xs" style="min-height:36px;border-color:var(--line);color:var(--ink)">${open?"Tutup":"Refleksi"}</button></td></tr>${det}`;
+  }).join("");
+  return `<div class="card-surface overflow-hidden">
+  <div class="p-5 sm:p-6 text-white flex flex-wrap items-center justify-between gap-3" style="background:linear-gradient(135deg,#0f766e 0%,#115e59 100%)"><div class="flex items-center gap-3.5"><span class="text-4xl">📊</span><div><h2 class="text-xl sm:text-2xl font-black leading-tight">Dasbor Guru</h2><p class="text-sm text-teal-100 mt-0.5">Pantau progres dan nilai siswa secara langsung.</p></div></div><button type="button" data-action="export-csv" class="sense-btn px-4 py-2 bg-white text-teal-900 text-sm flex items-center gap-1.5 shadow"><span>⬇️</span><span>Unduh CSV</span></button></div>
+  <div class="p-5 sm:p-6 space-y-5">
+    <div class="grid grid-cols-3 gap-3">
+      <div class="p-3 rounded-2xl border-2 text-center" style="border-color:var(--line);background:var(--bg)"><div class="text-xs font-extrabold uppercase" style="color:var(--mute)">Siswa</div><div class="text-2xl font-black">${n}</div></div>
+      <div class="p-3 rounded-2xl border-2 text-center" style="border-color:var(--line);background:var(--bg)"><div class="text-xs font-extrabold uppercase" style="color:var(--mute)">Rata-rata</div><div class="text-2xl font-black">${avg}</div></div>
+      <div class="p-3 rounded-2xl border-2 text-center" style="border-color:var(--line);background:var(--bg)"><div class="text-xs font-extrabold uppercase" style="color:var(--mute)">Tuntas penuh</div><div class="text-2xl font-black">${done}</div></div>
+    </div>
+    ${!teacherLoaded?`<p class="font-bold" style="color:var(--mute)">Memuat data siswa dari server…</p>`:(n===0?`<p class="font-bold" style="color:var(--mute)">Belum ada siswa yang mengisi nama dan menyimpan progres. Bagikan tautan halaman ini ke siswa dengan akses yang dapat berinteraksi (Contributor).</p>`:`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nama</th><th>Lencana</th><th>Tantangan</th><th>Nilai</th><th>Aktif terakhir</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`)}
+    <p class="text-xs" style="color:var(--mute)">Nilai = 50% lencana misi + 50% skor tantangan akhir (0–100). Data diperbarui otomatis saat siswa mengerjakan.</p>
+  </div></div>`;
+}
+
+async function exportCsv(){
+  const docs=teacherDocs.filter(d=>d.name).sort((a,b)=>String(a.name).localeCompare(String(b.name),"id"));
+  const q=v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`;
+  const lines=[["Nama","Lencana","Skor Tantangan","Tantangan Dijawab","Nilai Akhir","Aktif Terakhir"].map(q).join(",")];
+  docs.forEach(d=>lines.push([d.name,d.badges,d.challengeScore,d.challengeAnswered,d.grade,d.updatedAt?new Date(d.updatedAt).toISOString():""].map(q).join(",")));
+  try{
+    const dl=await window.claude.use("downloads");
+    if(!dl){showToast("Fitur unduh belum tersedia di tampilan ini.");return;}
+    await dl.save({filename:"nilai-pancaindra.csv",data:new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv"})});
+  }catch(e){showToast("Unduhan dibatalkan atau gagal.");}
+}
+
+function copyReportToClipboard(){
+  const sName=state.studentName.trim()||"Penjelajah Cilik",b=completedCount(),cs=challengeScore();
+  let t=`LAPORAN PETUALANGAN PANCAINDRA (IPAS KELAS 3 SD)\nNama Siswa: ${sName}\nLencana Indra: ${b}/5 (${SENSES.filter(isSenseCompleted).map(s=>s.n).join(", ")||"Belum ada"})\nSkor Tantangan Akhir: ${cs}/5\nNilai Akhir: ${gradeOf(b,cs)}\n\nCATATAN REFLEKSI SISWA:\n`;
+  SENSES.forEach(s=>{const m=state.missions[s.id];t+=`- ${s.n}: 1) ${m.notes[0].trim()||"-"} | 2) ${m.notes[1].trim()||"-"}\n`;});
+  const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");showToast("📋 Laporan berhasil disalin! Siap ditempel ke WhatsApp/pesan guru.");}catch(e){showToast("Gagal menyalin laporan.");}
+  document.body.removeChild(ta);
+}
+
+function render(){
+  applyTheme();renderHeader();renderTabs();setSync(syncStatus);
+  const el=document.getElementById("app");
+  if(state.curTab==="mulai")el.innerHTML=renderStartTab();
+  else if(state.curTab==="tantangan")el.innerHTML=renderChallengeTab();
+  else if(state.curTab==="laporan")el.innerHTML=renderReportTab();
+  else if(state.curTab==="guru"&&isTeacher)el.innerHTML=renderTeacherTab();
+  else{const s=SENSES.find(x=>x.id===state.curTab)||SENSES[0];el.innerHTML=renderSenseTab(s);}
+}
+
+document.addEventListener("click",function(ev){
+  const t=ev.target.closest("[data-action]");
+  if(!t||t.type==="checkbox")return;
+  const a=t.getAttribute("data-action"),val=t.getAttribute("data-val");
+  const modal=document.getElementById("reset-modal");
+  if(a==="go"){stopSpeech();state.curTab=val;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}render();window.scrollTo({top:0,behavior:"smooth"});}
+  else if(a==="toggle-theme"){state.theme=state.theme==="dark"?"light":"dark";try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}applyTheme();}
+  else if(a==="set-avatar"){state.avatar=val;playTone("step");saveState();render();}
+  else if(a==="open-reset"){modal.classList.remove("hidden");modal.classList.add("flex");}
+  else if(a==="close-reset"){modal.classList.add("hidden");modal.classList.remove("flex");}
+  else if(a==="confirm-reset"){
+    stopSpeech();resetEarTimer();clearTimeout(syncTimer);
+    const th=state.theme;state=createDefaultState();state.theme=th;
+    if(cloudDb&&cloudUid){cloudDb.collection("progress").doc(cloudUid).delete().catch(()=>{});}
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
+    setSync(cloudDb?"noname":"local");
+    modal.classList.add("hidden");modal.classList.remove("flex");render();showToast("✨ Data berhasil direset! Silakan isi nama siswa baru.");
+  }
+  else if(a==="speak")speakSense(t.getAttribute("data-sense"));
+  else if(a==="timer-toggle")toggleEarTimer();
+  else if(a==="timer-reset")resetEarTimer();
+  else if(a==="open-hint"){const id=t.getAttribute("data-sense");if(state.missions[id].hint<3){state.missions[id].hint++;playTone("step");saveState();render();}}
+  else if(a==="pick-quiz"){
+    const id=t.getAttribute("data-sense"),pi=parseInt(val,10),s=SENSES.find(x=>x.id===id);
+    state.missions[id].pick=pi;saveState();
+    if(pi===s.k){playTone("correct");checkBadgeUnlock(s);}else playTone("wrong");
+    render();
+  }
+  else if(a==="add-chip"){
+    const id=t.getAttribute("data-sense"),ni=parseInt(t.getAttribute("data-note-idx"),10),chip=t.getAttribute("data-chip"),cur=state.missions[id].notes[ni].trim();
+    state.missions[id].notes[ni]=cur?`${cur}, ${chip}`:chip;playTone("step");saveState();render();
+  }
+  else if(a==="answer-challenge"){
+    const cid=t.getAttribute("data-cid"),co=CHALLENGES.find(c=>c.id===cid);
+    state.challenge.answers[cid]=val;saveState();
+    if(co&&val===co.ans){playTone("correct");if(challengeScore()===CHALLENGES.length&&!state.challenge.celebrated){state.challenge.celebrated=true;saveState();launchConfetti();}}else playTone("wrong");
+    render();
+  }
+  else if(a==="reset-challenge"){state.challenge={answers:{},celebrated:false};saveState();render();}
+  else if(a==="copy-report")copyReportToClipboard();
+  else if(a==="print-report")window.print();
+  else if(a==="teacher-toggle"){teacherOpen=teacherOpen===val?null:val;render();}
+  else if(a==="export-csv")exportCsv();
+});
+document.addEventListener("change",function(ev){
+  const t=ev.target;
+  if(t.getAttribute&&t.getAttribute("data-action")==="toggle-step"){
+    const id=t.getAttribute("data-sense"),i=parseInt(t.getAttribute("data-idx"),10),s=SENSES.find(x=>x.id===id);
+    state.missions[id].steps[i]=t.checked;saveState();
+    if(t.checked){playTone("step");checkBadgeUnlock(s);}
+    render();
+  }
+});
+document.addEventListener("input",function(ev){
+  const t=ev.target;
+  if(t.id==="student-name-input"){state.studentName=t.value;saveState();renderHeader();}
+  else if(t.hasAttribute&&t.hasAttribute("data-note-sense")){
+    state.missions[t.getAttribute("data-note-sense")].notes[parseInt(t.getAttribute("data-note-idx"),10)]=t.value;saveState();
+  }
+});
+
+render();
+initCloud();
+})();
+</script>
+</body>
+</html>
